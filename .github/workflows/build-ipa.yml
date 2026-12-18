@@ -1,0 +1,45 @@
+name: Build BandNav iOS IPA (No Mac Needed)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Locate ios-companion & Build IPA
+        run: |
+          IOS_DIR=$(find . -maxdepth 3 -type d -name "ios-companion" | head -n 1)
+          if [ -z "$IOS_DIR" ]; then
+            echo "Khong tim thay thu muc ios-companion trong repo!"
+            exit 1
+          fi
+          echo "Found ios-companion at: $IOS_DIR"
+          cd "$IOS_DIR"
+          xcodegen generate
+          xcodebuild \
+            -project BandNavAmazfitIOS.xcodeproj \
+            -scheme BandNavAmazfitIOS \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/BandNavAmazfitIOS.app Payload/
+          zip -r -y "$GITHUB_WORKSPACE/BandNavAmazfitIOS.ipa" Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BandNavAmazfitIOS-ipa
+          path: BandNavAmazfitIOS.ipa
