@@ -1,0 +1,20 @@
+name: BandNavAmazfitIOS
+options:
+  bundleIdPrefix: com.bandnav
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  BandNavAmazfitIOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: BandNav Amazfit
+        NSLocationWhenInUseUsageDescription: "BandNav cần vị trí để tính khoảng cách tới chỗ rẽ và gửi lên đồng hồ Amazfit."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "BandNav cần quyền vị trí chạy nền để tiếp tục dẫn đường lên đồng hồ khi khóa màn hình iPhone."
+        UIBackgroundModes:
+          - location
+        UILaunchScreen: {}

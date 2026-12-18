@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDisplayName</key>
+    <string>BandNav Amazfit</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.bandnav.amazfit.ios</string>
+    <key>CFBundleName</key>
+    <string>BandNavAmazfitIOS</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>BandNav cần vị trí để tính khoảng cách tới chỗ rẽ và gửi lên đồng hồ Amazfit.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>BandNav cần quyền vị trí chạy nền để tiếp tục dẫn đường lên đồng hồ khi khóa màn hình iPhone.</string>
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>location</string>
+    </array>
+    <key>UILaunchScreen</key>
+    <dict/>
+</dict>
+</plist>
